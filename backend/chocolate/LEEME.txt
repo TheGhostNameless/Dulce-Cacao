@@ -1,0 +1,59 @@
+DULCE CACAO — integración de buscador y acceso a compra
+
+Cambios incluidos:
+- javascript/busqueda.js consulta GET http://localhost:8081/api/productos?q=... y filtra las tarjetas del catálogo. Si el backend no responde, usa un filtro local como alternativa.
+- javascript/carrito.js permite agregar y revisar productos, pero exige una sesión válida antes de abrir compra.html.
+- javascript/compra.js vuelve a comprobar /api/auth/me al entrar directamente a la página. Sin sesión redirige a usuario.html.
+- javascript/usuario.js devuelve a compra.html después de iniciar sesión cuando se llega con returnUrl=compra.html.
+- Al entrar a compra, nombre y correo se rellenan con los datos de la cuenta si están vacíos.
+
+Requisitos:
+1. Ejecutar Spring Boot en http://localhost:8081.
+2. Abrir el frontend con Live Server en http://localhost:5500 (o un origen ya permitido por CorsConfig); no abrir los HTML con file://.
+3. Iniciar sesión o crear una cuenta antes de finalizar compra.
+
+Nota: el checkout sigue siendo un prototipo local. La restricción actual protege la navegación/interfaz; cuando se cree el endpoint real de pedidos, el backend también deberá validar la sesión en cada petición de compra. No hay cobros ni pedidos persistidos en el servidor todavía.
+
+
+ACTUALIZACIÓN DE PRECIOS (28-11-2026)
+- Chocolate con Stevia: $129
+- Chocolate Tradicional: $149
+- Chocolate Amargo: $119
+- Chocolate con Vainilla: $139
+- Chocolate con Canela: $139
+- Chocolate con Nuez: $149
+- Regalo Clásico: $300
+- Regalo Especial: $500
+
+Para una base de datos que ya existe:
+1. Abre pgAdmin y selecciona la base dulce_cacao.
+2. Abre Query Tool.
+3. Ejecuta backend/sql/04_actualizar_precios_productos.sql una sola vez.
+4. Consulta GET http://localhost:8081/api/productos para verificar los precios.
+
+El backend calcula el total del pedido usando los precios guardados en PostgreSQL,
+no los importes enviados por el navegador. El archivo 02_catalogo_productos.sql
+también quedó actualizado para instalaciones nuevas.
+
+
+PEDIDOS Y PANEL DE ADMINISTRADOR
+- El checkout YA registra pedidos: compra.js hace POST /api/pedidos y PedidoService guarda pedido y detalle en PostgreSQL.
+- Panel admin: abrir html/admin.html (con Live Server) o entrar a usuario.html con la cuenta Admin y pulsar "Panel de administración".
+- Endpoints (solo sesión con rol ADMIN; el servidor responde 401/403 si no):
+    GET /api/admin/pedidos      GET /api/admin/usuarios      GET /api/admin/productos
+    PUT /api/admin/pedidos/{id}/estado   body: {"estado":"PAGADO"}  (PENDIENTE, PAGADO, ENVIADO, CANCELADO)
+- No requiere cambios en la base de datos: usa las tablas existentes.
+
+
+CAMBIOS DE ESTA ENTREGA
+- Ejecuta sql/05_habilitar_productos.sql en pgAdmin para marcar disponibles todos los productos existentes.
+- El carrito ya no desplaza la página al inicio al cerrarse.
+- El acceso a finalizar compra queda oculto mientras se comprueba la sesión.
+- Si no hay sesión, se abre directamente Crear cuenta y se muestra el motivo.
+- Tras crear la cuenta, inicia sesión; el sistema te devuelve a compra.html.
+
+
+CORRECCION DE INICIO DE SESION
+- Antes, al intentar comprar sin sesion se abria "Crear cuenta" a la fuerza. Ahora se abre "Iniciar sesion" (con aviso) y el registro es opcional.
+- Los JS ya no usan "localhost" fijo: usan el mismo host con el que abres la tienda. Si abrias con Live Server en 127.0.0.1:5500, la cookie de sesion no se guardaba (SameSite=lax) y /api/auth/me devolvia 401, por eso te regresaba a crear cuenta aunque el login fuera correcto.
+- Si ya hay sesion y llegas con returnUrl=compra.html, te lleva directo a compra.

@@ -1,0 +1,22 @@
+DULCE CACAO - TYPESCRIPT
+
+Se conserva JavaScript para carrito, compra, usuario y panel administrativo.
+TypeScript se incorpora de forma gradual únicamente en las animaciones,
+compilándose a javascript/animaciones.js, que es el archivo que carga el HTML.
+Anime.js sigue cargándose desde CDN y su API utilizada está tipada en
+typescript/animaciones.ts. No se necesita cambiar las etiquetas HTML.
+
+Para compilar (requiere Node.js):
+  npm install
+  npm run build
+
+Para recompilar automáticamente mientras editas el .ts:
+  npm run watch
+
+Si solo vas a ejecutar la página sin modificar animaciones, el archivo
+javascript/animaciones.js ya está incluido y no necesitas ejecutar npm.
+
+INVENTARIO
+Ejecuta backend/chocolate/sql/05_habilitar_productos.sql en pgAdmin,
+seleccionando la base dulce_cacao. El script inserta productos faltantes,
+reactiva los existentes y muestra el resultado.

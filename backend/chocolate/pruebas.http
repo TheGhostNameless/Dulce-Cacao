@@ -1,0 +1,13 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### Registrar usuario
+POST http://localhost:8081/api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Usuario Prueba",
+  "correo": "prueba@dulcecacao.com",
+  "password": "Prueba123!"
+}
