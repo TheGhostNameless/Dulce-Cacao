@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Encuentra detalles de chocolate artesanal para compartir y regalar." />
+    <title>Regalos | Dulce Cacao</title>
+    <link rel="stylesheet" href="../css/styleindex.css" />
+  </head>
+  <body>
+    <div class="encabezado-contenedor">
+      <header class="header">
+        <a class="logo" href="index.html" aria-label="Dulce Cacao, ir al inicio">
+          <div class="logo-icon"><img src="../image/Logo.png" alt="" /></div>
+          <div class="logo-text"><h1>Dulce Cacao</h1><span>CHOCOLATE ARTESANAL</span></div>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="index.html#productos">Productos</a>
+          <a href="regalos.html" class="activo" aria-current="page">Regalos</a>
+          <a href="index.html#nosotros">Nosotros</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+        <div class="header-acciones">
+          <a href="index.html#productos" class="icono" title="Buscar productos" aria-label="Buscar productos">🔍</a>
+          <a href="usuario.html" class="icono" title="Mi cuenta" aria-label="Mi cuenta">♙</a>
+          <a href="#" class="icono carrito" id="abrir-carrito" title="Abrir carrito" aria-haspopup="dialog" aria-expanded="false" aria-label="Abrir carrito">🛒<span id="contador-carrito">0</span></a>
+        </div>
+      </header>
+    </div>
+    <main class="pagina-regalos">
+      <section class="regalos" aria-labelledby="titulo-regalos">
+        <div class="regalos-titulo">
+          <span>DETALLES ESPECIALES</span>
+          <h2 id="titulo-regalos">Un regalo, mil sonrisas</h2>
+          <p>Comparte momentos inolvidables con chocolates artesanales preparados para sorprender a quienes más quieres.</p>
+        </div>
+        <div class="regalos-grid">
+          <article class="producto">
+            <div class="producto-imagen">
+              <img src="../image/Choco_Tradicional.png" alt="Chocolate tradicional para regalar" loading="lazy" />
+              <span class="producto-etiqueta">Un clásico</span>
+            </div>
+            <div class="producto-info">
+              <span class="regalo-categoria">PARA CUALQUIER OCASIÓN</span>
+              <h3>Regalo Clásico</h3>
+              <p>El sabor tradicional del chocolate, perfecto para compartir un detalle especial.</p>
+              <div class="producto-pie"><span class="producto-precio">$300</span><button class="producto-boton" type="button">Agregar al carrito</button></div>
+            </div>
+          </article>
+          <article class="producto">
+            <div class="producto-imagen">
+              <img src="../image/Choco_Nuez.png" alt="Chocolate con nuez para regalar" loading="lazy" />
+              <span class="producto-etiqueta">Especial</span>
+            </div>
+            <div class="producto-info">
+              <span class="regalo-categoria">PARA SORPRENDER</span>
+              <h3>Regalo Especial</h3>
+              <p>Chocolate con nuez y una textura crujiente para convertir cualquier momento en algo único.</p>
+              <div class="producto-pie"><span class="producto-precio">$500</span><button class="producto-boton" type="button">Agregar al carrito</button></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="carrito-fondo" id="carrito-fondo" aria-hidden="true"></div>
+      <aside class="carrito-panel" id="carrito-panel" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito" aria-hidden="true">
+        <div class="carrito-cabecera">
+          <h2 id="titulo-carrito">Mi carrito</h2>
+          <button type="button" id="cerrar-carrito" class="carrito-cerrar" aria-label="Cerrar carrito">&times;</button>
+        </div>
+        <div id="carrito-productos" class="carrito-productos"><p class="carrito-vacio">Tu carrito está vacío.</p></div>
+        <div class="carrito-resumen">
+          <div class="carrito-total"><span>Total:</span><strong id="carrito-total">$0.00</strong></div>
+          <a href="compra.html" class="carrito-comprar">Comprar ahora</a>
+          <button type="button" id="seguir-comprando" class="carrito-seguir">Seguir comprando</button>
+        </div>
+      </aside>
+    </main>
+    <footer class="footer">
+      <div class="footer-contenido">
+        <p>&copy; 2026 Dulce Cacao. Todos los derechos reservados.</p>
+        <div class="footer-enlaces"><a href="index.html#contacto">Contacto</a><a href="index.html">Volver al inicio</a></div>
+      </div>
+    </footer>
+    <script src="../javascript/carrito.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" defer></script>
+    <script src="../javascript/animaciones.js" defer></script>
+  </body>
+</html>

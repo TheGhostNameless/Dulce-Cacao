@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Revisa tu carrito y prepara tu pedido en Dulce Cacao." />
+    <title>Finalizar compra | Dulce Cacao</title>
+    <link rel="stylesheet" href="../css/styleindex.css" />
+    <style>
+      html.auth-pendiente body { visibility: hidden; }
+    </style>
+    <script>document.documentElement.classList.add("auth-pendiente");</script>
+  </head>
+  <body>
+    <div class="encabezado-contenedor">
+      <header class="header">
+        <a class="logo" href="index.html" aria-label="Dulce Cacao, ir al inicio">
+          <div class="logo-icon"><img src="../image/Logo.png" alt="" /></div>
+          <div class="logo-text"><h1>Dulce Cacao</h1><span>CHOCOLATE ARTESANAL</span></div>
+        </a>
+        <a href="index.html#productos" class="hero-boton">← Volver a la tienda</a>
+      </header>
+    </div>
+    <main class="pagina-compra">
+      <header class="compra-encabezado">
+        <span class="compra-etiqueta">DULCE CACAO</span>
+        <h2>Finalizar compra</h2>
+        <p>Revisa tus chocolates y completa tus datos para preparar el pedido.</p>
+      </header>
+      <div class="compra-layout">
+        <section class="compra-seccion" aria-labelledby="titulo-resumen">
+          <h3 id="titulo-resumen">Tu pedido</h3>
+          <div id="resumen-compra" class="compra-lista" aria-live="polite"></div>
+          <a class="compra-volver" href="index.html#productos">← Seguir comprando</a>
+        </section>
+        <section class="compra-seccion" aria-labelledby="titulo-datos">
+          <h3 id="titulo-datos">Datos de contacto</h3>
+          <form id="formulario-compra" novalidate>
+            <div class="compra-form">
+              <div class="compra-campo completo"><label for="nombre-compra">Nombre completo</label><input id="nombre-compra" name="nombre" autocomplete="name" required maxlength="90" /></div>
+              <div class="compra-campo"><label for="correo-compra">Correo electrónico</label><input id="correo-compra" name="correo" type="email" autocomplete="email" required maxlength="120" /></div>
+              <div class="compra-campo"><label for="telefono-compra">Teléfono</label><input id="telefono-compra" name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s-]{10,20}" required /></div>
+              <div class="compra-campo completo"><label for="direccion-compra">Dirección de entrega</label><textarea id="direccion-compra" name="direccion" autocomplete="street-address" required maxlength="250"></textarea></div>
+            </div>
+            <div class="compra-resumen-linea"><span>Productos</span><strong id="subtotal-compra">$0.00</strong></div>
+            <div class="compra-resumen-linea"><span>Envío</span><strong>Por confirmar</strong></div>
+            <div class="compra-resumen-linea total"><span>Subtotal</span><strong id="total-compra">$0.00</strong></div>
+            <p class="compra-nota">El pedido se registra en la base de datos y queda asociado a la cuenta que inició sesión. El pago y el costo de envío se confirmarán posteriormente.</p>
+            <button type="submit" id="confirmar-compra" class="compra-confirmar">Preparar pedido</button>
+            <p id="mensaje-compra" class="compra-mensaje" role="status" hidden></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><div class="footer-contenido"><p>&copy; 2026 Dulce Cacao. Todos los derechos reservados.</p><div class="footer-enlaces"><a href="index.html#contacto">Contacto</a><a href="regalos.html">Regalos</a></div></div></footer>
+    <script src="../javascript/compra.js" defer></script>
+  </body>
+</html>

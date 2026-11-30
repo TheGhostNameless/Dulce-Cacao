@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Panel de administración | Dulce Cacao</title>
+    <link rel="stylesheet" href="../css/styleindex.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body>
+    <div class="encabezado-contenedor">
+      <header class="header">
+        <a class="logo" href="index.html" aria-label="Dulce Cacao, ir al inicio">
+          <div class="logo-icon"><img src="../image/Logo.png" alt="" /></div>
+          <div class="logo-text"><h1>Dulce Cacao</h1><span>PANEL DE ADMINISTRACIÓN</span></div>
+        </a>
+        <div class="header-acciones">
+          <a href="index.html" class="hero-boton">Ver tienda</a>
+          <button type="button" id="admin-salir" class="hero-boton admin-salir">Cerrar sesión</button>
+        </div>
+      </header>
+    </div>
+
+    <main class="admin-pagina">
+      <p id="admin-estado" class="admin-aviso" role="status">Verificando acceso…</p>
+
+      <div id="admin-contenido" hidden>
+        <section class="admin-resumen" aria-label="Resumen">
+          <article><span>Pedidos</span><strong id="res-pedidos">0</strong></article>
+          <article><span>Ventas (sin cancelados)</span><strong id="res-ventas">$0.00</strong></article>
+          <article><span>Pendientes</span><strong id="res-pendientes">0</strong></article>
+          <article><span>Clientes</span><strong id="res-clientes">0</strong></article>
+        </section>
+
+        <div class="admin-tabs" role="tablist" aria-label="Tablas">
+          <button type="button" class="admin-tab activo" data-tab="pedidos" role="tab" aria-selected="true">Pedidos</button>
+          <button type="button" class="admin-tab" data-tab="usuarios" role="tab" aria-selected="false">Usuarios</button>
+          <button type="button" class="admin-tab" data-tab="productos" role="tab" aria-selected="false">Productos</button>
+        </div>
+
+        <section id="tab-pedidos" class="admin-seccion">
+          <div class="admin-barra">
+            <input type="search" id="filtro-pedidos" placeholder="Buscar por folio, cliente o correo…" aria-label="Buscar pedidos" />
+            <select id="filtro-estado" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option>PENDIENTE</option><option>PAGADO</option><option>ENVIADO</option><option>CANCELADO</option>
+            </select>
+          </div>
+          <div class="admin-tabla-scroll">
+            <table class="admin-tabla">
+              <thead><tr><th>Folio</th><th>Fecha</th><th>Cliente</th><th>Teléfono</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+              <tbody id="cuerpo-pedidos"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-usuarios" class="admin-seccion" hidden>
+          <div class="admin-tabla-scroll">
+            <table class="admin-tabla">
+              <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Activo</th><th>Registro</th><th>Pedidos</th></tr></thead>
+              <tbody id="cuerpo-usuarios"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tab-productos" class="admin-seccion" hidden>
+          <div class="admin-tabla-scroll">
+            <table class="admin-tabla">
+              <thead><tr><th>ID</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Disponible</th></tr></thead>
+              <tbody id="cuerpo-productos"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="../javascript/admin.js" defer></script>
+  </body>
+</html>

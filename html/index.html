@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dulce Cacao | Chocolates artesanales</title>
+    <link rel="stylesheet" href="../css/styleindex.css" />
+  </head>
+  <body>
+    <!-- Encabezado -->
+    <div class="encabezado-contenedor">
+      <header class="header">
+        <!-- Logo -->
+        <div class="logo">
+          <div class="logo-icon">
+            <img fetchpriority="high" decoding="async" src="../image/Logo.png" alt="Logo de Dulce Cacao" />
+          </div>
+          <div class="logo-text">
+            <h1>Dulce Cacao</h1>
+            <span>CHOCOLATE ARTESANAL</span>
+          </div>
+        </div>
+        <!-- MENÚ -->
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#inicio" class="activo" aria-current="page">Inicio</a>
+          <a href="#productos">Productos</a>
+          <a href="regalos.html">Regalos</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <!-- ICONOS -->
+        <div class="header-acciones">
+          <a href="usuario.html" class="icono" title="Mi cuenta" aria-label="Mi cuenta">♙</a>
+          <a
+            href="#"
+            class="icono carrito"
+            id="abrir-carrito"
+            title="Abrir carrito"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-label="Abrir carrito"
+          >
+            🛒
+            <span id="contador-carrito">0</span>
+          </a>
+        </div>
+        <!-- FRASE -->
+        <div class="frase-header">
+          <span>Un mundo más dulce</span>
+          <span>es posible.</span>
+        </div>
+      </header>
+    </div>
+    <!-- Navegacion
+            Menu de navagcion
+            Version 1, cambiar a iconos Buscar, Usuario y Compras
+            -->
+    <main>
+      <!-- Portada
+            Apartado 1 
+            Version 1, darle diseño añadir un div con un box con una imagen de fondo
+            darle formato a button con diseño
+            este tiene un html pendiente
+             -->
+      <section class="hero" id="inicio">
+        <div class="hero-contenido">
+          <span class="hero-subtitulo"> CHOCOLATES ARTESANALES </span>
+          <h2>
+            Pequeños placeres,<br />
+            grandes historias.
+          </h2>
+          <p>
+            Chocolates artesanales elaborados con pasión, ingredientes
+            seleccionados y el auténtico sabor del cacao.
+          </p>
+          <a href="#productos" class="hero-boton">Descubrir chocolates →</a>
+        </div>
+      </section>
+      <!-- Caracteristicas 
+            Apartado 2 
+            Version 1, añadir imagenes en un div centrado en la izquierda
+            cambiar colores fonts y otras cosas
+             -->
+
+      <section class="caracteristicas" aria-label="Ventajas de Dulce Cacao">
+        <!-- Característica 1 -->
+        <div class="caracteristica">
+          <div class="caracteristica-icono">♧</div>
+          <div class="caracteristica-texto">
+            <h3>Ingredientes naturales</h3>
+            <p>Y de origen responsable</p>
+          </div>
+        </div>
+        <!-- Característica 2 -->
+        <div class="caracteristica">
+          <div class="caracteristica-icono">♧</div>
+          <div class="caracteristica-texto">
+            <h3>Envíos a toda la región</h3>
+            <p>Rápidos y seguros</p>
+          </div>
+        </div>
+        <!-- Característica 3 -->
+        <div class="caracteristica">
+          <div class="caracteristica-icono">♧</div>
+          <div class="caracteristica-texto">
+            <h3>Empaques de regalo</h3>
+            <p>Listos para regalar</p>
+          </div>
+        </div>
+        <!-- Característica 4 -->
+        <div class="caracteristica">
+          <div class="caracteristica-icono">♡</div>
+          <div class="caracteristica-texto">
+            <h3>Hecho con amor</h3>
+            <p>Por manos artesanales</p>
+          </div>
+        </div>
+      </section>
+      <!-- Productos 
+            Apartado 3 
+            Version 1, añadir imagenes en un div centrado en la izquierda
+            cambiar colores fonts y otras cosas
+            actualizar luego que den detalles de los cholates con un bottom de añadir
+             -->
+      <section id="productos" class="productos">
+        <div class="productos-titulo">
+          <span>NUESTRA SELECCIÓN</span>
+          <h2>Chocolates hechos para disfrutar</h2>
+          <p>
+            Descubre nuestra selección de chocolates artesanales, elaborados con
+            ingredientes cuidadosamente seleccionados.
+          </p>
+        </div>
+        <!-- CONTENEDOR DE PRODUCTOS -->
+        <div class="productos-grid">
+          <!-- PRODUCTO 1: CHOCOLATE CON STEVIA -->
+          <article class="producto">
+            <div class="producto-imagen">
+              <img loading="lazy" decoding="async" src="../image/Choco_Stevia.png" alt="Chocolate con stevia" />
+              <span class="producto-etiqueta"> Sin azúcar añadida </span>
+            </div>
+            <div class="producto-info">
+              <h3 data-producto-nombre>Chocolate con Stevia</h3>
+              <p>
+                Una opción endulzada con stevia para quienes buscan una
+                alternativa al chocolate tradicional.
+              </p>
+              <div class="producto-pie">
+                <span class="producto-precio">$129</span>
+                <button class="producto-boton" type="button">
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUCTO 2: CHOCOLATE TRADICIONAL -->
+          <article class="producto">
+            <div class="producto-imagen">
+              <img loading="lazy" decoding="async"
+                src="../image/Choco_Tradicional.png"
+                alt="Chocolate tradicional"
+              />
+              <span class="producto-etiqueta"> Clásico </span>
+            </div>
+            <div class="producto-info">
+              <h3 data-producto-nombre>Chocolate Tradicional</h3>
+              <p>
+                El sabor clásico del chocolate, ideal para disfrutar en
+                cualquier momento.
+              </p>
+              <div class="producto-pie">
+                <span class="producto-precio">$149</span>
+                <button class="producto-boton" type="button">
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUCTO 3: CHOCOLATE AMARGO -->
+          <article class="producto">
+            <div class="producto-imagen">
+              <img loading="lazy" decoding="async" src="../image/Choco_Amargo.png" alt="Chocolate amargo" />
+              <span class="producto-etiqueta"> Intenso </span>
+            </div>
+            <div class="producto-info">
+              <h3 data-producto-nombre>Chocolate Amargo</h3>
+              <p>
+                Un sabor intenso a cacao para quienes disfrutan de un chocolate
+                con carácter.
+              </p>
+              <div class="producto-pie">
+                <span class="producto-precio">$119</span>
+
+                <button class="producto-boton" type="button">
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUCTO 4: CHOCOLATE CON VAINILLA -->
+          <article class="producto">
+            <div class="producto-imagen">
+              <img loading="lazy" decoding="async"
+                src="../image/Choco_Vainilla.png"
+                alt="Chocolate con vainilla"
+              />
+              <span class="producto-etiqueta"> Especial </span>
+            </div>
+            <div class="producto-info">
+              <h3 data-producto-nombre>Chocolate con Vainilla</h3>
+              <p>
+                Una combinación de chocolate con el aroma característico de la
+                vainilla.
+              </p>
+              <div class="producto-pie">
+                <span class="producto-precio">$139</span>
+
+                <button class="producto-boton" type="button">
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUCTO 5: CHOCOLATE CON CANELA -->
+          <article class="producto producto-centrado">
+            <div class="producto-imagen">
+              <img loading="lazy" decoding="async" src="../image/Choco_Canela.png" alt="Chocolate con canela" />
+            </div>
+            <div class="producto-info">
+              <h3 data-producto-nombre>Chocolate con Canela</h3>
+              <p>Una mezcla de chocolate y notas aromáticas de canela.</p>
+              <div class="producto-pie">
+                <span class="producto-precio">$139</span>
+                <button class="producto-boton" type="button">
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+          <!-- PRODUCTO 6: CHOCOLATE CON NUEZ -->
+          <article class="producto producto-centrado">
+            <div class="producto-imagen">
+              <img loading="lazy" decoding="async" src="../image/Choco_Nuez.png" alt="Chocolate con nuez" />
+            </div>
+            <div class="producto-info">
+              <h3 data-producto-nombre>Chocolate con Nuez</h3>
+              <p>
+                Chocolate combinado con nueces que aportan una textura
+                crujiente.
+              </p>
+              <div class="producto-pie">
+                <span class="producto-precio">$149</span>
+                <button class="producto-boton" type="button">
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- CARRITO LATERAL -->
+      <div class="carrito-fondo" id="carrito-fondo" aria-hidden="true"></div>
+      <aside class="carrito-panel" id="carrito-panel" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito" aria-hidden="true">
+        <div class="carrito-cabecera">
+          <h2 id="titulo-carrito">Mi carrito</h2>
+          <button type="button" id="cerrar-carrito" class="carrito-cerrar" aria-label="Cerrar carrito">
+            &times;
+          </button>
+        </div>
+        <div id="carrito-productos" class="carrito-productos">
+          <p class="carrito-vacio">Tu carrito está vacío.</p>
+        </div>
+        <div class="carrito-resumen">
+          <div class="carrito-total">
+            <span>Total:</span>
+            <strong id="carrito-total">$0.00</strong>
+          </div>
+          <a href="compra.html" class="carrito-comprar"> Comprar ahora </a>
+          <button type="button" id="seguir-comprando" class="carrito-seguir">
+            Seguir comprando
+          </button>
+        </div>
+      </aside>
+      <!-- Reseñas 
+            Apartado 5
+            Version 1, añadir imagenes en un div centrado en la izquierda
+            cambiar colores fonts y otras cosas
+             -->
+      <section class="testimonios">
+        <div class="testimonios-titulo">
+          <span>OPINIONES DE NUESTROS CLIENTES</span>
+          <h2>Momentos dulces,<br />historias reales.</h2>
+          <p>
+            Lo que más nos inspira es compartir el sabor del chocolate y conocer
+            las experiencias de nuestros clientes.
+          </p>
+        </div>
+
+        <div class="testimonios-grid">
+          <!-- Testimonio 1 -->
+          <article class="testimonio">
+            <div class="testimonio-estrellas" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </div>
+            <p class="testimonio-texto">
+              "El chocolate tiene un sabor delicioso y se nota el cuidado con el
+              que está elaborado. ¡Me encantó!"
+            </p>
+            <div class="testimonio-cliente">
+              <div class="cliente-avatar">M</div>
+              <div>
+                <h3>María G.</h3>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </article>
+          <!-- Testimonio 2 -->
+          <article class="testimonio">
+            <div class="testimonio-estrellas" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </div>
+            <p class="testimonio-texto">
+              "Compré una caja para regalar y la presentación fue preciosa. Sin
+              duda, volvería a comprar."
+            </p>
+            <div class="testimonio-cliente">
+              <div class="cliente-avatar">A</div>
+              <div>
+                <h3>Andrea R.</h3>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </article>
+          <!-- Testimonio 3 -->
+          <article class="testimonio">
+            <div class="testimonio-estrellas" aria-label="5 de 5 estrellas">
+              ★★★★★
+            </div>
+            <p class="testimonio-texto">
+              "Encontré el detalle perfecto para una ocasión especial. El sabor
+              y la calidad me sorprendieron."
+            </p>
+            <div class="testimonio-cliente">
+              <div class="cliente-avatar">D</div>
+              <div>
+                <h3>Daniel M.</h3>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Ingredientes 
+            Apartado 6
+            Version 1, añadir imagenes en un div centrado en la izquierda
+            cambiar colores fonts y otras cosas
+            Decorativo
+             -->
+      <section class="ingredientes" id="nosotros">
+        <div class="ingredientes-contenido">
+          <div class="ingredientes-texto">
+            <span class="ingredientes-etiqueta">
+              LA ESENCIA DE NUESTRO CHOCOLATE
+            </span>
+            <h2>La calidad comienza con los ingredientes.</h2>
+            <p>
+              Seleccionamos cuidadosamente cada ingrediente para crear
+              chocolates con sabores únicos, texturas irresistibles y una
+              calidad excepcional.
+            </p>
+            <a href="#productos" class="ingredientes-boton">
+              Descubre nuestros chocolates →
+            </a>
+          </div>
+          <div class="ingredientes-grid">
+            <!-- Cacao -->
+            <article class="ingrediente">
+              <div class="ingrediente-icono">
+                <span>✦</span>
+              </div>
+              <h3>Cacao seleccionado</h3>
+              <p>La base de un chocolate con sabor intenso y auténtico.</p>
+            </article>
+            <!-- Frutos -->
+            <article class="ingrediente">
+              <div class="ingrediente-icono">
+                <span>❋</span>
+              </div>
+              <h3>Frutos naturales</h3>
+              <p>Ingredientes que aportan contrastes de sabor y textura.</p>
+            </article>
+            <!-- Leche -->
+            <article class="ingrediente">
+              <div class="ingrediente-icono">
+                <span>♡</span>
+              </div>
+              <h3>Ingredientes de calidad</h3>
+              <p>
+                Una selección pensada para conseguir una experiencia deliciosa.
+              </p>
+            </article>
+            <!-- Elaboración -->
+            <article class="ingrediente">
+              <div class="ingrediente-icono">
+                <span>❀</span>
+              </div>
+              <h3>Elaboración artesanal</h3>
+              <p>Atención a los detalles en cada una de nuestras creaciones.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- Informacion adicional 
+                Apartado 7
+                Version 1, añadir imagenes en un div centrado en la izquierda
+                cambiar colores fonts y otras cosas
+             -->
+      <section class="informacion">
+        <!-- Logo y marca -->
+        <div class="info-marca">
+          <div class="info-logo">🍫</div>
+          <h2>Dulce Cacao</h2>
+          <span>CHOCOLATES ARTESANALES</span>
+        </div>
+        <!-- Eslogan -->
+        <div class="info-eslogan">
+          <p>
+            Un mundo más dulce
+            <br />
+            comienza aquí.
+          </p>
+          <span> Pequeños placeres, grandes historias. </span>
+        </div>
+        <!-- Información de la empresa -->
+        <div class="info-empresa">
+          <h3>Explora</h3>
+          <a href="#inicio">Inicio</a>
+          <a href="#productos">Productos</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <!-- Dirección y contacto -->
+        <div class="info-contacto" id="contacto">
+          <h3>Contacto</h3>
+          <p>
+            <span class="info-icono">⌖</span>
+            Tuxtla Gutiérrez, Chiapas, México
+          </p>
+          <p>
+            <span class="info-icono">☎</span>
+            Teléfono: pendiente
+          </p>
+        </div>
+        <!-- Correo -->
+        <div class="info-correo">
+          <h3>Correo electrónico</h3>
+          <a href="mailto:contacto@dulcedecacao.com">
+            contacto@dulcedecacao.com
+          </a>
+          <p>Estamos para ayudarte con tus pedidos.</p>
+        </div>
+        <!-- Redes sociales -->
+        <div class="info-redes">
+          <h3>Síguenos</h3>
+          <div class="redes-enlaces">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="TikTok">TK</a>
+          </div>
+          <p>Comparte tus momentos dulces.</p>
+        </div>
+
+      </section>
+      <!-- Derechos de autor -->
+      <footer class="footer">
+        <div class="footer-contenido">
+          <p>© 2026 Dulce Cacao. Todos los derechos reservados.</p>
+          <div class="footer-enlaces">
+            <span>Términos y condiciones</span>
+            <span>Política de privacidad</span>
+            <span>Envíos y devoluciones</span>
+          </div>
+          <p class="footer-frase">
+            Hecho con dedicación y pasión por el chocolate.
+          </p>
+        </div>
+      </footer>
+    </main>
+    <script src="../javascript/carrito.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js" defer></script>
+    <script src="../javascript/animaciones.js" defer></script>
+  </body>
+</html>

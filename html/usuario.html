@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Accede o crea tu cuenta de Dulce Cacao." />
+    <title>Mi cuenta | Dulce Cacao</title>
+    <link rel="stylesheet" href="../css/styleindex.css" />
+  </head>
+  <body>
+    <div class="encabezado-contenedor">
+      <header class="header">
+        <a class="logo" href="index.html" aria-label="Dulce Cacao, ir al inicio">
+          <div class="logo-icon"><img src="../image/Logo.png" alt="" /></div>
+          <div class="logo-text"><h1>Dulce Cacao</h1><span>CHOCOLATE ARTESANAL</span></div>
+        </a>
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="index.html#productos">Productos</a>
+          <a href="regalos.html">Regalos</a>
+          <a href="index.html#nosotros">Nosotros</a>
+          <a href="index.html#contacto">Contacto</a>
+        </nav>
+        <div class="header-acciones">
+          <a href="index.html#productos" class="icono" aria-label="Buscar productos" title="Buscar productos">🔍</a>
+          <a href="usuario.html" class="icono" aria-label="Mi cuenta" title="Mi cuenta" aria-current="page">♙</a>
+          <a href="compra.html" class="icono carrito" aria-label="Ver carrito" title="Carrito">🛒<span id="contador-carrito">0</span></a>
+        </div>
+      </header>
+    </div>
+
+    <main class="usuario-contenedor">
+      <section class="usuario-panel" aria-labelledby="titulo-cuenta">
+        <div class="usuario-titulo">
+          <span>BIENVENIDO A DULCE CACAO</span>
+          <h2 id="titulo-cuenta">Tu rincón dulce</h2>
+          <p>Inicia sesión o crea una cuenta para continuar.</p>
+        </div>
+
+        <div class="usuario-tabs" role="tablist" aria-label="Acceso a la cuenta">
+          <button type="button" class="usuario-tab activo" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login">Iniciar sesión</button>
+          <button type="button" class="usuario-tab" id="tab-registro" role="tab" aria-selected="false" aria-controls="form-registro">Crear cuenta</button>
+        </div>
+
+        <form id="form-login" class="usuario-form" novalidate>
+          <h3>Qué gusto verte de nuevo</h3>
+          <label for="login-correo">Correo electrónico o usuario</label>
+          <input type="text" id="login-correo" name="correo" placeholder="ejemplo@correo.com o Admin" autocomplete="username" maxlength="150" required />
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" name="password" placeholder="Tu contraseña" autocomplete="current-password" minlength="8" required />
+          <button type="submit" class="usuario-boton">Iniciar sesión</button>
+          <p id="mensaje-login" class="usuario-mensaje" role="status" aria-live="polite" hidden></p>
+          <p class="usuario-cambio">¿Todavía no tienes una cuenta? <button type="button" id="mostrar-registro">Regístrate</button></p>
+        </form>
+
+        <form id="form-registro" class="usuario-form" novalidate hidden>
+          <h3>Crea tu cuenta</h3>
+          <label for="registro-nombre">Nombre completo</label>
+          <input type="text" id="registro-nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" minlength="2" maxlength="90" required />
+          <label for="registro-correo">Correo electrónico</label>
+          <input type="email" id="registro-correo" name="correo" placeholder="ejemplo@correo.com" autocomplete="email" maxlength="120" required />
+          <label for="registro-password">Contraseña</label>
+          <input type="password" id="registro-password" name="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" minlength="8" required />
+          <label for="registro-confirmar">Confirmar contraseña</label>
+          <input type="password" id="registro-confirmar" name="confirmar" placeholder="Repite tu contraseña" autocomplete="new-password" minlength="8" required />
+          <button type="submit" class="usuario-boton">Crear cuenta</button>
+          <p id="mensaje-registro" class="usuario-mensaje" role="status" aria-live="polite" hidden></p>
+          <p class="usuario-cambio">¿Ya tienes una cuenta? <button type="button" id="mostrar-login">Inicia sesión</button></p>
+        </form>
+
+        <section id="usuario-perfil" class="usuario-perfil" hidden aria-live="polite">
+          <div class="usuario-avatar" aria-hidden="true">♙</div>
+          <h3>¡Hola, <span id="perfil-nombre">cliente</span>!</h3>
+          <p>Has iniciado sesión correctamente.</p>
+          <div class="usuario-dato"><span>Correo electrónico</span><strong id="perfil-correo"></strong></div>
+          <div class="usuario-dato"><span>Tipo de cuenta</span><strong class="usuario-rol">Cliente</strong></div>
+          <a id="enlace-admin" href="admin.html" class="usuario-boton" hidden>Panel de administración</a>
+          <button type="button" id="cerrar-sesion" class="usuario-boton usuario-boton-secundario">Cerrar sesión</button>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-contenido">
+        <p>&copy; 2026 Dulce Cacao. Todos los derechos reservados.</p>
+        <div class="footer-enlaces"><a href="index.html#contacto">Contacto</a><a href="regalos.html">Regalos</a><a href="index.html">Volver al inicio</a></div>
+        <p class="footer-frase">Hecho con dedicación y pasión por el chocolate.</p>
+      </div>
+    </footer>
+    <script src="../javascript/usuario.js" defer></script>
+    <script src="../javascript/carrito.js" defer></script>
+  </body>
+</html>
