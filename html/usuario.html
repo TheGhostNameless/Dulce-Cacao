@@ -49,8 +49,24 @@
           <label for="login-password">Contraseña</label>
           <input type="password" id="login-password" name="password" placeholder="Tu contraseña" autocomplete="current-password" minlength="8" required />
           <button type="submit" class="usuario-boton">Iniciar sesión</button>
+          <p class="usuario-cambio"><button type="button" id="mostrar-recuperacion">¿Olvidaste tu contraseña?</button></p>
           <p id="mensaje-login" class="usuario-mensaje" role="status" aria-live="polite" hidden></p>
           <p class="usuario-cambio">¿Todavía no tienes una cuenta? <button type="button" id="mostrar-registro">Regístrate</button></p>
+        </form>
+
+        <form id="form-recuperacion" class="usuario-form" novalidate hidden>
+          <h3>Recuperar contraseña</h3>
+          <p>Escribe el correo de tu cuenta. Como esta es una demostración, la contraseña temporal aparecerá aquí mismo.</p>
+          <label for="recuperar-correo">Correo electrónico</label>
+          <input type="email" id="recuperar-correo" autocomplete="email" maxlength="150" required />
+          <button type="submit" id="generar-temporal" class="usuario-boton">Generar contraseña temporal</button>
+          <p id="mensaje-recuperacion" class="usuario-mensaje" role="status" aria-live="polite" hidden></p>
+          <div id="resultado-temporal" class="usuario-mensaje info" hidden>
+            <strong>Tu contraseña temporal:</strong>
+            <code id="password-temporal"></code>
+            <p>Guárdala ahora. Este aviso se ocultará automáticamente en 60 segundos.</p>
+          </div>
+          <p class="usuario-cambio"><button type="button" id="volver-login">Volver a iniciar sesión</button></p>
         </form>
 
         <form id="form-registro" class="usuario-form" novalidate hidden>
@@ -75,6 +91,19 @@
           <div class="usuario-dato"><span>Correo electrónico</span><strong id="perfil-correo"></strong></div>
           <div class="usuario-dato"><span>Tipo de cuenta</span><strong class="usuario-rol">Cliente</strong></div>
           <a id="enlace-admin" href="admin.html" class="usuario-boton" hidden>Panel de administración</a>
+          <button type="button" id="mostrar-cambiar-password" class="usuario-boton usuario-boton-secundario">Cambiar contraseña</button>
+          <form id="form-cambiar-password" class="usuario-form" novalidate hidden>
+            <h3>Cambiar contraseña</h3>
+            <label for="password-actual">Contraseña actual o temporal</label>
+            <input type="password" id="password-actual" autocomplete="current-password" minlength="8" required />
+            <label for="password-nueva">Nueva contraseña</label>
+            <input type="password" id="password-nueva" autocomplete="new-password" minlength="8" required />
+            <label for="password-confirmar">Confirmar nueva contraseña</label>
+            <input type="password" id="password-confirmar" autocomplete="new-password" minlength="8" required />
+            <button type="submit" id="guardar-password" class="usuario-boton">Guardar contraseña</button>
+            <button type="button" id="cancelar-cambiar-password" class="usuario-boton usuario-boton-secundario">Cancelar</button>
+            <p id="mensaje-password" class="usuario-mensaje" role="status" aria-live="polite" hidden></p>
+          </form>
           <button type="button" id="cerrar-sesion" class="usuario-boton usuario-boton-secundario">Cerrar sesión</button>
         </section>
       </section>

@@ -3,6 +3,9 @@ package com.dulcecacao.chocolate.service;
 import com.dulcecacao.chocolate.dto.AdminDtos.*;
 import com.dulcecacao.chocolate.dto.ProductoResponse;
 import com.dulcecacao.chocolate.entity.Pedido;
+import com.dulcecacao.chocolate.entity.Usuario;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import java.security.SecureRandom;
 import com.dulcecacao.chocolate.repository.PedidoRepository;
 import com.dulcecacao.chocolate.repository.ProductoRepository;
 import com.dulcecacao.chocolate.repository.UsuarioRepository;
@@ -25,11 +28,15 @@ public class AdminService {
     private final PedidoRepository pedidos;
     private final UsuarioRepository usuarios;
     private final ProductoRepository productos;
+    private final PasswordEncoder passwordEncoder;
+    private static final SecureRandom RANDOM = new SecureRandom();
+    private static final String ALFABETO_TEMPORAL = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
 
-    public AdminService(PedidoRepository pedidos, UsuarioRepository usuarios, ProductoRepository productos) {
+    public AdminService(PedidoRepository pedidos, UsuarioRepository usuarios, ProductoRepository productos, PasswordEncoder passwordEncoder) {
         this.pedidos = pedidos;
         this.usuarios = usuarios;
         this.productos = productos;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional(readOnly = true)
@@ -50,6 +57,26 @@ public class AdminService {
     @Transactional(readOnly = true)
     public List<ProductoResponse> listarProductos() {
         return productos.findAll(Sort.by("id")).stream().map(ProductoResponse::desde).toList();
+    }
+
+    @Transactional
+    public String restablecerPassword(Long idUsuario) {
+        Usuario usuario = usuarios.findById(idUsuario)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "El usuario no existe."));
+        if ("ADMIN".equalsIgnoreCase(usuario.getRol()))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "No se puede restablecer la contraseña de una cuenta administradora desde esta sección.");
+        String temporal = generarPasswordTemporal();
+        usuario.setPasswordHash(passwordEncoder.encode(temporal));
+        usuario.setDebeCambiarPassword(true);
+        usuarios.save(usuario);
+        return temporal;
+    }
+
+    private String generarPasswordTemporal() {
+        StringBuilder resultado = new StringBuilder(14);
+        for (int i = 0; i < 14; i++)
+            resultado.append(ALFABETO_TEMPORAL.charAt(RANDOM.nextInt(ALFABETO_TEMPORAL.length())));
+        return resultado.toString();
     }
 
     @Transactional

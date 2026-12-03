@@ -17,4 +17,6 @@ public final class AdminDtos {
                                LocalDateTime fechaRegistro, long pedidos) {}
 
     public record CambiarEstadoRequest(String estado) {}
+
+    public record RestablecerPasswordResponse(String mensaje, String passwordTemporal) {}
 }

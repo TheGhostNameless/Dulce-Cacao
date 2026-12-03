@@ -14,10 +14,12 @@ public class Usuario {
     @Column(name = "fecha_registro") private LocalDateTime fechaRegistro;
     @Column(nullable = false) private Boolean activo = true;
     @Column(nullable = false, length = 20) private String rol = "CLIENTE";
+    @Column(name = "debe_cambiar_password", nullable = false) private Boolean debeCambiarPassword = false;
     @PrePersist void antesDeGuardar() {
         if (fechaRegistro == null) fechaRegistro = LocalDateTime.now();
         if (activo == null) activo = true;
         if (rol == null) rol = "CLIENTE";
+        if (debeCambiarPassword == null) debeCambiarPassword = false;
         correo = correo == null ? null : correo.trim().toLowerCase();
     }
     public Long getId() { return id; }
@@ -31,4 +33,6 @@ public class Usuario {
     public Boolean getActivo() { return activo; }
     public String getRol() { return rol; }
     public void setRol(String rol) { this.rol = rol; }
+    public Boolean getDebeCambiarPassword() { return Boolean.TRUE.equals(debeCambiarPassword); }
+    public void setDebeCambiarPassword(Boolean valor) { this.debeCambiarPassword = valor; }
 }

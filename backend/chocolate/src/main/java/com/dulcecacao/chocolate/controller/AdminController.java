@@ -36,6 +36,13 @@ public class AdminController {
         return servicio.listarProductos();
     }
 
+    @PostMapping("/usuarios/{id}/restablecer-password")
+    public RestablecerPasswordResponse restablecerPassword(@PathVariable Long id, HttpSession session) {
+        exigirAdmin(session);
+        String temporal = servicio.restablecerPassword(id);
+        return new RestablecerPasswordResponse("Contraseña restablecida. Comparte esta contraseña temporal con el usuario; solo se mostrará ahora.", temporal);
+    }
+
     @PutMapping("/pedidos/{id}/estado")
     public PedidoAdmin cambiarEstado(@PathVariable Long id, @RequestBody CambiarEstadoRequest body, HttpSession session) {
         exigirAdmin(session);

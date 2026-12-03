@@ -1,16 +1,7 @@
-# Dependencias de Node.js
 node_modules/
-
-# Archivos de entorno
 .env
 .env.*
-
-# Archivos de IntelliJ
 .idea/
-
-# Archivos de compilación
 dist/
 target/
-
-# Archivos temporales
 *.log

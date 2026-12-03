@@ -14,12 +14,16 @@ interface AnimeApi {
   stagger(amount: number): (index: number) => number;
 }
 
-interface Window { anime?: AnimeApi; }
+interface Window {
+  anime?: AnimeApi;
+}
 
 (() => {
   "use strict";
 
-  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducirMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   const anime = window.anime;
 
   // Entrada del encabezado/portada con Anime.js.
@@ -32,39 +36,44 @@ interface Window { anime?: AnimeApi; }
         translateY: [22, 0],
         duration: 360,
         delay: stagger(55),
-        ease: "outCubic"
+        ease: "outCubic",
       });
     }
   }
 
   // Revelado al desplazarse: se conserva IntersectionObserver y Anime.js.
-  const elementos = document.querySelectorAll(".producto, .testimonio, .ingrediente, .caracteristica");
+  const elementos = document.querySelectorAll(
+    ".producto, .testimonio, .ingrediente, .caracteristica",
+  );
   if (reducirMovimiento) return;
 
   if (!("IntersectionObserver" in window)) {
-    elementos.forEach(el => el.classList.add("visible"));
+    elementos.forEach((el) => el.classList.add("visible"));
     return;
   }
 
-  const observador = new IntersectionObserver((entradas, observer) => {
-    entradas.forEach((entrada, indice) => {
-      if (!entrada.isIntersecting) return;
-      const elemento = entrada.target;
-      elemento.classList.add("visible");
-      if (anime?.animate) {
-        anime.animate(elemento, {
-          opacity: [0, 1],
-          translateY: [26, 0],
-          duration: 325,
-          delay: (indice % 4) * 32.5,
-          ease: "outCubic"
-        });
-      }
-      observer.unobserve(elemento);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  const observador = new IntersectionObserver(
+    (entradas, observer) => {
+      entradas.forEach((entrada, indice) => {
+        if (!entrada.isIntersecting) return;
+        const elemento = entrada.target;
+        elemento.classList.add("visible");
+        if (anime?.animate) {
+          anime.animate(elemento, {
+            opacity: [0, 1],
+            translateY: [26, 0],
+            duration: 325,
+            delay: (indice % 4) * 32.5,
+            ease: "outCubic",
+          });
+        }
+        observer.unobserve(elemento);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -35px 0px" },
+  );
 
-  elementos.forEach(elemento => {
+  elementos.forEach((elemento) => {
     elemento.classList.add("revelar");
     observador.observe(elemento);
   });

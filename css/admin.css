@@ -1,42 +1,194 @@
 /* Panel de administración — Dulce Cacao */
-.admin-pagina { max-width: 1180px; margin: 0 auto; padding: 10px 20px 60px; }
-.admin-aviso { padding: 14px 16px; border-radius: 8px; background: #f8f3ed; color: #765f52; }
-.admin-aviso.error { background: #f8e3df; color: #8a2a1c; }
-.admin-salir { border: 0; cursor: pointer; font-family: inherit; }
+.admin-pagina {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 20px 60px;
+}
+.admin-aviso {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f8f3ed;
+  color: #765f52;
+}
+.admin-aviso.error {
+  background: #f8e3df;
+  color: #8a2a1c;
+}
+.admin-salir {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
 
-.admin-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 26px; }
-.admin-resumen article { padding: 18px; border-radius: 10px; background: #fff; border: 1px solid #d5c5b9; }
-.admin-resumen span { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #765f52; }
-.admin-resumen strong { display: block; margin-top: 6px; font-size: 26px; color: #32190f; }
+.admin-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.admin-resumen article {
+  padding: 18px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d5c5b9;
+}
+.admin-resumen span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #765f52;
+}
+.admin-resumen strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+  color: #32190f;
+}
 
-.admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 2px solid #d5c5b9; }
-.admin-tab { padding: 11px 20px; border: 0; border-radius: 8px 8px 0 0; background: transparent; color: #765f52; font: inherit; font-weight: 700; cursor: pointer; }
-.admin-tab.activo { background: #6b321d; color: #fff; }
-.admin-tab:focus-visible { outline: 3px solid #c99b55; outline-offset: 2px; }
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #d5c5b9;
+}
+.admin-tab {
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #765f52;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-tab.activo {
+  background: #6b321d;
+  color: #fff;
+}
+.admin-tab:focus-visible {
+  outline: 3px solid #c99b55;
+  outline-offset: 2px;
+}
 
-.admin-barra { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-.admin-barra input, .admin-barra select, .admin-estado-select { padding: 10px 12px; border: 1px solid #d5c5b9; border-radius: 7px; background: #fff; color: #32190f; font: inherit; }
-.admin-barra input { flex: 1 1 260px; }
+.admin-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.admin-barra input,
+.admin-barra select,
+.admin-estado-select {
+  padding: 10px 12px;
+  border: 1px solid #d5c5b9;
+  border-radius: 7px;
+  background: #fff;
+  color: #32190f;
+  font: inherit;
+}
+.admin-barra input {
+  flex: 1 1 260px;
+}
 
-.admin-tabla-scroll { overflow-x: auto; border-radius: 10px; border: 1px solid #d5c5b9; background: #fff; }
-.admin-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
-.admin-tabla th { padding: 12px 14px; text-align: left; background: #32190f; color: #f0cc7c; font-weight: 700; white-space: nowrap; }
-.admin-tabla td { padding: 11px 14px; border-top: 1px solid #eee3d8; vertical-align: top; color: #32190f; }
-.admin-tabla tbody tr:hover { background: #fbf7f2; }
-.admin-vacio { text-align: center; color: #765f52; padding: 26px !important; }
+.admin-tabla-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid #d5c5b9;
+  background: #fff;
+}
+.admin-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.admin-tabla th {
+  padding: 12px 14px;
+  text-align: left;
+  background: #32190f;
+  color: #f0cc7c;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.admin-tabla td {
+  padding: 11px 14px;
+  border-top: 1px solid #eee3d8;
+  vertical-align: top;
+  color: #32190f;
+}
+.admin-tabla tbody tr:hover {
+  background: #fbf7f2;
+}
+.admin-vacio {
+  text-align: center;
+  color: #765f52;
+  padding: 26px !important;
+}
 
-.admin-insignia { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #eee3d8; color: #6b321d; }
-.admin-insignia.PENDIENTE { background: #fbeccb; color: #8a5a00; }
-.admin-insignia.PAGADO { background: #dcefdc; color: #24632b; }
-.admin-insignia.ENVIADO { background: #dbe8f6; color: #1d4f85; }
-.admin-insignia.CANCELADO { background: #f8e3df; color: #8a2a1c; }
+.admin-insignia {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #eee3d8;
+  color: #6b321d;
+}
+.admin-insignia.PENDIENTE {
+  background: #fbeccb;
+  color: #8a5a00;
+}
+.admin-insignia.PAGADO {
+  background: #dcefdc;
+  color: #24632b;
+}
+.admin-insignia.ENVIADO {
+  background: #dbe8f6;
+  color: #1d4f85;
+}
+.admin-insignia.CANCELADO {
+  background: #f8e3df;
+  color: #8a2a1c;
+}
 
-.admin-detalle-boton { padding: 6px 12px; border: 1px solid #6b321d; border-radius: 6px; background: transparent; color: #6b321d; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.admin-detalle-boton:hover { background: #6b321d; color: #fff; }
-.admin-fila-detalle td { background: #faf5ef; }
-.admin-detalle { display: grid; gap: 4px; }
-.admin-detalle ul { margin: 6px 0 0; padding-left: 18px; }
-.admin-detalle li { margin: 2px 0; }
-.admin-estado-select:disabled { opacity: .6; }
+.admin-detalle-boton {
+  padding: 6px 12px;
+  border: 1px solid #6b321d;
+  border-radius: 6px;
+  background: transparent;
+  color: #6b321d;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-detalle-boton:hover {
+  background: #6b321d;
+  color: #fff;
+}
+.admin-fila-detalle td {
+  background: #faf5ef;
+}
+.admin-detalle {
+  display: grid;
+  gap: 4px;
+}
+.admin-detalle ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.admin-detalle li {
+  margin: 2px 0;
+}
+.admin-estado-select:disabled {
+  opacity: 0.6;
+}
 
-@media (max-width: 640px) { .admin-pagina { padding: 6px 12px 40px; } .admin-tab { padding: 10px 12px; } }
+@media (max-width: 640px) {
+  .admin-pagina {
+    padding: 6px 12px 40px;
+  }
+  .admin-tab {
+    padding: 10px 12px;
+  }
+}

@@ -10,11 +10,20 @@
 
   const login = $("form-login");
   const registro = $("form-registro");
+  const recuperacion = $("form-recuperacion");
   const perfil = $("usuario-perfil");
   const tabLogin = $("tab-login");
   const tabRegistro = $("tab-registro");
 
-  if (!login || !registro || !perfil || !tabLogin || !tabRegistro) return;
+  if (
+    !login ||
+    !registro ||
+    !perfil ||
+    !tabLogin ||
+    !tabRegistro ||
+    !recuperacion
+  )
+    return;
 
   const titulo = $("titulo-cuenta");
   const mensajeLogin = $("mensaje-login");
@@ -42,6 +51,7 @@
 
     login.hidden = !esLogin;
     registro.hidden = esLogin;
+    recuperacion.hidden = true;
     perfil.hidden = true;
 
     tabLogin.hidden = false;
@@ -51,7 +61,8 @@
     tabLogin.setAttribute("aria-selected", String(esLogin));
     tabRegistro.setAttribute("aria-selected", String(!esLogin));
 
-    if (titulo) titulo.textContent = esLogin ? "Tu rincón dulce" : "Crear cuenta";
+    if (titulo)
+      titulo.textContent = esLogin ? "Tu rincón dulce" : "Crear cuenta";
     limpiarMensajes();
   }
 
@@ -61,17 +72,34 @@
     tabLogin.hidden = true;
     tabRegistro.hidden = true;
     perfil.hidden = false;
+    const formPassword = $("form-cambiar-password");
+    if (formPassword) formPassword.hidden = true;
+    const botonPassword = $("mostrar-cambiar-password");
+    if (botonPassword) botonPassword.hidden = false;
 
     $("perfil-nombre").textContent = usuario.nombre || "Cliente";
     $("perfil-correo").textContent = usuario.correo || "";
     const rol = perfil.querySelector(".usuario-rol");
-    if (rol) rol.textContent = usuario.rol === "ADMIN" ? "Administrador" : "Cliente";
+    if (rol)
+      rol.textContent = usuario.rol === "ADMIN" ? "Administrador" : "Cliente";
     if (titulo) titulo.textContent = "Mi cuenta";
     const enlaceAdmin = $("enlace-admin");
     if (enlaceAdmin) enlaceAdmin.hidden = usuario.rol !== "ADMIN";
 
     const descripcion = perfil.querySelector("p");
-    if (descripcion) descripcion.textContent = "Has iniciado sesión correctamente.";
+    const debeCambiar = Boolean(usuario.debeCambiarPassword);
+    if (descripcion)
+      descripcion.textContent = debeCambiar
+        ? "Has iniciado sesión con una contraseña temporal. Debes cambiarla para continuar."
+        : "Has iniciado sesión correctamente.";
+    const botonCambiar = $("mostrar-cambiar-password");
+    const formularioPassword = $("form-cambiar-password");
+    if (botonCambiar) botonCambiar.hidden = debeCambiar;
+    if (formularioPassword) formularioPassword.hidden = !debeCambiar;
+    if (debeCambiar) {
+      const actual = $("password-actual");
+      if (actual) actual.focus();
+    }
     limpiarMensajes();
   }
 
@@ -90,7 +118,7 @@
       });
     } catch {
       throw new Error(
-        "No se pudo conectar con el servidor. Comprueba que Spring Boot esté ejecutándose en el puerto 8081 y abre la tienda con Live Server."
+        "No se pudo conectar con el servidor. Comprueba que Spring Boot esté ejecutándose en el puerto 8081 y abre la tienda con Live Server.",
       );
     }
 
@@ -100,11 +128,15 @@
     try {
       datos = texto ? JSON.parse(texto) : {};
     } catch {
-      datos = { mensaje: texto || "El servidor devolvió una respuesta no válida." };
+      datos = {
+        mensaje: texto || "El servidor devolvió una respuesta no válida.",
+      };
     }
 
     if (!respuesta.ok) {
-      throw new Error(datos.mensaje || `Error del servidor (HTTP ${respuesta.status}).`);
+      throw new Error(
+        datos.mensaje || `Error del servidor (HTTP ${respuesta.status}).`,
+      );
     }
 
     return datos;
@@ -115,9 +147,56 @@
   const modoInicial = parametrosIniciales.get("modo");
 
   tabLogin.addEventListener("click", () => cambiarFormulario("login"));
+  $("mostrar-recuperacion").addEventListener("click", () => {
+    login.hidden = true;
+    registro.hidden = true;
+    perfil.hidden = true;
+    recuperacion.hidden = false;
+    tabLogin.hidden = true;
+    tabRegistro.hidden = true;
+    if (titulo) titulo.textContent = "Recuperar contraseña";
+    const correo = $("login-correo").value.trim();
+    if (correo.includes("@")) $("recuperar-correo").value = correo;
+  });
+  $("volver-login").addEventListener("click", () => cambiarFormulario("login"));
+
+  recuperacion.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const correo = $("recuperar-correo").value.trim().toLowerCase();
+    const boton = $("generar-temporal");
+    const mensaje = $("mensaje-recuperacion");
+    const resultado = $("resultado-temporal");
+    resultado.hidden = true;
+    mensaje.hidden = true;
+    boton.disabled = true;
+    boton.textContent = "Generando...";
+    try {
+      const datos = await solicitar("/recuperar-password", {
+        method: "POST",
+        body: JSON.stringify({ correo }),
+      });
+      $("password-temporal").textContent = datos.passwordTemporal;
+      resultado.hidden = false;
+      if (window.__temporizadorPasswordTemporal)
+        clearTimeout(window.__temporizadorPasswordTemporal);
+      window.__temporizadorPasswordTemporal = setTimeout(() => {
+        resultado.hidden = true;
+        $("password-temporal").textContent = "";
+      }, 60000);
+    } catch (error) {
+      mostrarMensaje(mensaje, error.message);
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Generar contraseña temporal";
+    }
+  });
   tabRegistro.addEventListener("click", () => cambiarFormulario("registro"));
-  $("mostrar-registro").addEventListener("click", () => cambiarFormulario("registro"));
-  $("mostrar-login").addEventListener("click", () => cambiarFormulario("login"));
+  $("mostrar-registro").addEventListener("click", () =>
+    cambiarFormulario("registro"),
+  );
+  $("mostrar-login").addEventListener("click", () =>
+    cambiarFormulario("login"),
+  );
 
   registro.addEventListener("submit", async (evento) => {
     evento.preventDefault();
@@ -136,7 +215,10 @@
     }
 
     if (password.length < 8 || password.length > 72) {
-      mostrarMensaje(mensajeRegistro, "La contraseña debe tener entre 8 y 72 caracteres.");
+      mostrarMensaje(
+        mensajeRegistro,
+        "La contraseña debe tener entre 8 y 72 caracteres.",
+      );
       return;
     }
 
@@ -160,7 +242,7 @@
       mostrarMensaje(
         mensajeLogin,
         datos.mensaje || "Cuenta creada. Ahora puedes iniciar sesión.",
-        "exito"
+        "exito",
       );
       $("login-password").focus();
     } catch (error) {
@@ -194,8 +276,14 @@
       }
 
       login.reset();
-      mostrarPerfil(datos.usuario);
-      const destino = new URLSearchParams(window.location.search).get("returnUrl");
+      mostrarPerfil({
+        ...datos.usuario,
+        debeCambiarPassword: datos.debeCambiarPassword,
+      });
+      const destino = new URLSearchParams(window.location.search).get(
+        "returnUrl",
+      );
+      if (datos.debeCambiarPassword) return;
       if (destino === "admin.html" && datos.usuario.rol === "ADMIN") {
         window.location.replace("admin.html");
         return;
@@ -212,6 +300,72 @@
     }
   });
 
+  const formPassword = $("form-cambiar-password");
+  const mensajePassword = $("mensaje-password");
+  const botonMostrarPassword = $("mostrar-cambiar-password");
+  const botonCancelarPassword = $("cancelar-cambiar-password");
+
+  if (botonMostrarPassword && formPassword) {
+    botonMostrarPassword.addEventListener("click", () => {
+      formPassword.hidden = false;
+      botonMostrarPassword.hidden = true;
+      mensajePassword.hidden = true;
+      $("password-actual").focus();
+    });
+  }
+  if (botonCancelarPassword && formPassword) {
+    botonCancelarPassword.addEventListener("click", () => {
+      formPassword.reset();
+      formPassword.hidden = true;
+      botonMostrarPassword.hidden = false;
+      mensajePassword.hidden = true;
+    });
+  }
+  if (formPassword) {
+    formPassword.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      if (!formPassword.reportValidity()) return;
+      const actual = $("password-actual").value;
+      const nueva = $("password-nueva").value;
+      const confirmar = $("password-confirmar").value;
+      if (nueva.length < 8 || new TextEncoder().encode(nueva).length > 72) {
+        mostrarMensaje(
+          mensajePassword,
+          "La nueva contraseña debe tener al menos 8 caracteres y no superar 72 bytes.",
+        );
+        return;
+      }
+      if (nueva !== confirmar) {
+        mostrarMensaje(mensajePassword, "Las nuevas contraseñas no coinciden.");
+        return;
+      }
+      const boton = $("guardar-password");
+      boton.disabled = true;
+      boton.textContent = "Guardando...";
+      try {
+        const datos = await solicitar("/cambiar-password", {
+          method: "POST",
+          body: JSON.stringify({
+            passwordActual: actual,
+            passwordNueva: nueva,
+          }),
+        });
+        formPassword.reset();
+        formPassword.hidden = true;
+        botonMostrarPassword.hidden = false;
+        const descripcion = perfil.querySelector("p");
+        if (descripcion)
+          descripcion.textContent =
+            datos.mensaje || "Tu contraseña se actualizó correctamente.";
+      } catch (error) {
+        mostrarMensaje(mensajePassword, error.message);
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Guardar contraseña";
+      }
+    });
+  }
+
   botonLogout.addEventListener("click", async () => {
     botonLogout.disabled = true;
     botonLogout.textContent = "Cerrando sesión...";
@@ -219,7 +373,11 @@
     try {
       const datos = await solicitar("/logout", { method: "POST" });
       cambiarFormulario("login");
-      mostrarMensaje(mensajeLogin, datos.mensaje || "Sesión cerrada correctamente.", "exito");
+      mostrarMensaje(
+        mensajeLogin,
+        datos.mensaje || "Sesión cerrada correctamente.",
+        "exito",
+      );
     } catch (error) {
       mostrarMensaje(mensajeLogin, error.message);
     } finally {
@@ -234,7 +392,11 @@
   } else {
     cambiarFormulario("login");
     if (requiereCuenta) {
-      mostrarMensaje(mensajeLogin, "Para realizar una compra inicia sesión. Si aún no tienes cuenta, puedes crear una.", "info");
+      mostrarMensaje(
+        mensajeLogin,
+        "Para realizar una compra inicia sesión. Si aún no tienes cuenta, puedes crear una.",
+        "info",
+      );
     }
   }
 
@@ -243,7 +405,11 @@
     try {
       const usuario = await solicitar("/me", { method: "GET" });
       mostrarPerfil(usuario);
-      if (new URLSearchParams(window.location.search).get("returnUrl") === "compra.html") {
+      if (
+        !usuario.debeCambiarPassword &&
+        new URLSearchParams(window.location.search).get("returnUrl") ===
+          "compra.html"
+      ) {
         window.location.replace("compra.html");
       }
     } catch {
